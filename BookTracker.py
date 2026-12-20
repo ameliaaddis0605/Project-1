@@ -10,32 +10,71 @@ Date Updated: December 19, 2026
 from book import Book
 from reading_tracker import ReadingTracker
 
+def get_integer(prompt, minimum=0, maximum=None):
+    """Collect and validate an integer input."""
+    while True:
+        try:
+            number = int(input(prompt))
+
+            if number < minimum:
+                print(f"Number must be at least {minimum}.")
+
+            elif maximum is not None and number > maximum:
+                print(f"Number cannot exceed {maximum}.")
+
+            else:
+                return number
+
+        except ValueError:
+            print("Please enter a valid whole number.")
+
+
+def get_hours():
+    """Collect and validate reading hours."""
+    while True:
+        try:
+            hours = float(input("How many hours did it take? "))
+
+            if hours >= 0 and hours < float("inf"):
+                return hours
+
+            print("Please enter valid nonnegative hours.")
+
+        except ValueError:
+            print("Please enter a valid number.")
+
 
 def add_book(tracker):
-    """Collect information about a new book."""
-    name = input("What is the name of the book? ")
-    pages = int(input("How many total pages? "))
+    """Collect and validate information about a book."""
+    name = input("What is the name of the book? ").strip()
+
+    while not name:
+        print("Book name cannot be empty.")
+        name = input("Enter the book name: ").strip()
+
+    pages = get_integer("How many total pages? ", 1)
+
     status = input(
         "Have you finished this book? (finished/unfinished) "
-    ).lower()
+    ).strip().lower()
+
+    while status not in ["finished", "unfinished"]:
+        print("Invalid reading status.")
+        status = input(
+            "Enter finished or unfinished: "
+        ).strip().lower()
 
     hours = 0
     last_page = 0
-)
 
-   if status == "finished":
-        hours = float(input(
-            "How many hours did it take to finish? "
-        ))
-
-    elif status == "unfinished":
-        last_page = int(input(
-            "What page number did you leave off on? "
-        ))
+    if status == "finished":
+        hours = get_hours()
 
     else:
-        print("Invalid reading status.")
-        return
+        last_page = get_integer(
+            "What page number did you leave off on? ",
+            0, pages - 1
+        )
 
     book = Book(name, pages, status, hours, last_page)
     tracker.add_book(book)
