@@ -122,6 +122,36 @@ def update_book(tracker):
 
     print("Reading progress successfully updated!")
 
+def remove_book(tracker):
+     """Allow the user to remove a book."""
+     if not tracker.books:
+        print("There are no books to remove.")
+        return
+
+     tracker.display_books()
+
+     number = get_integer(
+        "Which book would you like to remove? ",
+        1, len(tracker.books)
+    )
+
+     book = tracker.remove_book(number - 1)
+
+     print(f"{book.name} has been removed.")
+     
+def display_statistics(tracker):
+      """Display the user's reading statistics."""
+      stats = tracker.get_statistics()
+
+      print("\nReading Statistics")
+      print("------------------")
+      print("Total Books:", stats["total_books"])
+      print("Finished Books:", stats["finished"])
+      print("Unfinished Books:", stats["unfinished"])
+      print("Total Reading Hours:", stats["total_hours"])
+      print("Total Pages Read:", stats["pages_read"])
+
+
 def main():
     """Run the Book Reading Tracker."""
     tracker = ReadingTracker()
@@ -163,34 +193,6 @@ def main():
             print("Invalid choice. Please try again.")
 
             
-  def remove_book(tracker):
-    """Allow the user to remove a book."""
-    if not tracker.books:
-        print("There are no books to remove.")
-        return
-
-    tracker.display_books()
-
-    number = get_integer(
-        "Which book would you like to remove? ",
-        1, len(tracker.books)
-    )
-
-    book = tracker.remove_book(number - 1)
-
-    print(f"{book.name} has been removed.")
-   def display_statistics(tracker):
-      """Display the user's reading statistics."""
-     stats = tracker.get_statistics()
-
-     print("\nReading Statistics")
-     print("------------------")
-     print("Total Books:", stats["total_books"])
-     print("Finished Books:", stats["finished"])
-     print("Unfinished Books:", stats["unfinished"])
-     print("Total Reading Hours:", stats["total_hours"])
-     print("Total Pages Read:", stats["pages_read"])
-
 
 if __name__ == "__main__":
     main()
