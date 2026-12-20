@@ -43,24 +43,34 @@ def add_book(tracker):
     print("Book successfully added!")
 
 
+def display_menu():
+    """Display the available menu options."""
+    print("\nBook Reading Tracker")
+    print("[-------------------]")
+    print("1. Add a book")
+    print("2. View all books")
+    print("3. Exit")
+
 def main():
     """Run the Book Reading Tracker."""
     tracker = ReadingTracker()
 
-    print("Book Reading Tracker")
-    print("[-------------------]")
-    print("Track the books you read using this program!")
+    while True:
+        display_menu()
+        choice = input("Enter your choice: ")
 
-    choice = input("Would you like to add a book? (yes/no) ")
+        if choice == "1":
+            add_book(tracker)
 
-    while choice.lower() == "yes":
-        add_book(tracker)
+        elif choice == "2":
+            tracker.display_books()
 
-        choice = input(
-            "Would you like to add another book? (yes/no) "
-        )
+        elif choice == "3":
+            print("Thank you for using the Reading Tracker!")
+            break
 
-    tracker.display_books()
+        else:
+            print("Invalid choice. Please try again.")
 
 
 if __name__ == "__main__":
