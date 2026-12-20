@@ -1,3 +1,13 @@
+"""
+Program Name: Book
+Author: Amelia Addis
+Purpose: This file is where the books are represented
+Date Updated: December 19, 2026
+"""
+
+
+
+
 class Book:
     """Represent a book in the reading tracker."""
 
@@ -19,3 +29,17 @@ class Book:
     def get_progress(self):
         """Calculate the reading completion percentage."""
         return (self.last_page / self.pages) * 100
+
+def update_progress(self, last_page, hours=0):
+        """Update the current reading progress."""
+        if last_page < 0 or last_page > self.pages:
+            raise ValueError("Invalid page number.")
+
+        self.last_page = last_page
+
+        if self.last_page == self.pages:
+            self.status = "finished"
+            self.hours = hours
+        else:
+            self.status = "unfinished"
+            self.hours = 0
