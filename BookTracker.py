@@ -88,7 +88,9 @@ def display_menu():
     print("[-------------------]")
     print("1. Add a book")
     print("2. View all books")
-    print("3. Exit")
+    print("3. Update reading progress")
+    print("4. Remove a book")
+    print("5. Exit")
     
 def update_book(tracker):
     """Allow the user to update a book's progress."""
@@ -133,12 +135,32 @@ def main():
         elif choice == "2":
             tracker.display_books()
 
-        elif choice == "3":
+        elif choice == "4":
+            remove_book(tracker)
+
+        elif choice == "5":
             print("Thank you for using the Reading Tracker!")
             break
 
         else:
             print("Invalid choice. Please try again.")
+            
+  def remove_book(tracker):
+    """Allow the user to remove a book."""
+    if not tracker.books:
+        print("There are no books to remove.")
+        return
+
+    tracker.display_books()
+
+    number = get_integer(
+        "Which book would you like to remove? ",
+        1, len(tracker.books)
+    )
+
+    book = tracker.remove_book(number - 1)
+
+    print(f"{book.name} has been removed.")
 
 
 if __name__ == "__main__":
