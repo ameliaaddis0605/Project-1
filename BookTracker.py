@@ -90,7 +90,8 @@ def display_menu():
     print("2. View all books")
     print("3. Update reading progress")
     print("4. Remove a book")
-    print("5. Exit")
+    print("5. View reading statistics")
+    print("6. Exit")
     
 def update_book(tracker):
     """Allow the user to update a book's progress."""
@@ -139,9 +140,11 @@ def main():
             remove_book(tracker)
 
         elif choice == "5":
+            display_statistics(tracker)
+
+        elif choice == "6":
             print("Thank you for using the Reading Tracker!")
             break
-
         else:
             print("Invalid choice. Please try again.")
             
@@ -161,6 +164,17 @@ def main():
     book = tracker.remove_book(number - 1)
 
     print(f"{book.name} has been removed.")
+   def display_statistics(tracker):
+      """Display the user's reading statistics."""
+     stats = tracker.get_statistics()
+
+     print("\nReading Statistics")
+     print("------------------")
+     print("Total Books:", stats["total_books"])
+     print("Finished Books:", stats["finished"])
+     print("Unfinished Books:", stats["unfinished"])
+     print("Total Reading Hours:", stats["total_hours"])
+     print("Total Pages Read:", stats["pages_read"])
 
 
 if __name__ == "__main__":
