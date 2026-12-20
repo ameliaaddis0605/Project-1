@@ -50,3 +50,27 @@ class ReadingTracker:
         """Remove a selected book."""
         self.get_book(index)
         return self.books.pop(index)
+          
+      def get_statistics(self):
+        """Calculate statistics for the book collection."""
+        finished = 0
+        unfinished = 0
+        total_hours = 0
+        pages_read = 0
+
+        for book in self.books:
+            pages_read += book.last_page
+
+            if book.status == "finished":
+                finished += 1
+                total_hours += book.hours
+            else:
+                unfinished += 1
+
+        return {
+            "total_books": len(self.books),
+            "finished": finished,
+            "unfinished": unfinished,
+            "total_hours": total_hours,
+            "pages_read": pages_read
+        }
