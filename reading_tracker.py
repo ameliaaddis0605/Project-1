@@ -21,3 +21,20 @@ class ReadingTracker:
         if not self.books:
             print("No books have been added.")
             return
+
+  print("\nCurrent Book List")
+        print("-----------------")
+
+        for i, book in enumerate(self.books, start=1):
+            print(f"{i}. {book.name}")
+            print("Total Pages:", book.pages)
+            print("Status:", book.status)
+
+            if book.status == "unfinished":
+                print("Pages Left:", book.get_pages_left())
+                print("Last Page Read:", book.last_page)
+            else:
+                print("Total Hours:", book.hours)
+
+            print(f"Progress: {book.get_progress():.1f}%")
+            print()
