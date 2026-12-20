@@ -1,24 +1,18 @@
-choice = ""
-book_name = ""
-pages = int()
-hours = ""
-book_list = []
-hours_list= []
-pages_list = []
-pages_left_list = []
-last_page_list = []
+from book import Book
+from reading_tracker import ReadingTracker
 
-print("Book Reading Tracker")
-print("[-------------------]")
-print("Track the books you read using this program!")
-choice = input("Would you like to add a book? (yes/no) ")
 
-while choice != "no":
-  book_name = input("What is the name of the book? ")
-  pages = int(input ("How many total pages? "))
-  book_list.append(book_name)
-  pages_list.append(pages)
-  fin = input("Have you finished this book? (finished/unfinished) ")
+def add_book(tracker):
+    """Collect information about a new book."""
+    name = input("What is the name of the book? ")
+    pages = int(input("How many total pages? "))
+    status = input(
+        "Have you finished this book? (finished/unfinished) "
+    ).lower()
+
+    hours = 0
+    last_page = 0
+)
 
   if fin == "finished":
     hours = input ("How many hours did it take to finish? ")
