@@ -38,3 +38,10 @@ class ReadingTracker:
 
             print(f"Progress: {book.get_progress():.1f}%")
             print()
+
+      def get_book(self, index):
+        """Retrieve a book from the collection."""
+        if index < 0 or index >= len(self.books):
+            raise IndexError("Invalid book selection.")
+
+        return self.books[index]
