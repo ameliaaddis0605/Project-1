@@ -43,3 +43,12 @@ def update_progress(self, last_page, hours=0):
         else:
             self.status = "unfinished"
             self.hours = 0
+ def to_dict(self):
+        """Convert book information into a dictionary."""
+        return {
+            "name": self.name,
+            "pages": self.pages,
+            "status": self.status,
+            "hours": self.hours,
+            "last_page": self.last_page
+        }
