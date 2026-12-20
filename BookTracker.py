@@ -1,3 +1,12 @@
+"""
+Program Name: Book Tracker
+Author: Amelia Addis
+Purpose: This file is where the main book tracker is called together
+Date Updated: December 19, 2026
+"""
+
+
+
 from book import Book
 from reading_tracker import ReadingTracker
 
@@ -14,35 +23,45 @@ def add_book(tracker):
     last_page = 0
 )
 
-  if fin == "finished":
-    hours = input ("How many hours did it take to finish? ")
-    hours_list.append(hours)
-    pages_left_list.append(0)
-    last_page_list.append(0)
+   if status == "finished":
+        hours = float(input(
+            "How many hours did it take to finish? "
+        ))
 
-  elif fin == "unfinished":
-    last_page = int(input("What page number did you leave off on? "))
-    pages_left = pages - last_page
-    pages_left_list.append(pages_left)
-    hours_list.append("Unfinished")
-    last_page_list.append(last_page)
+    elif status == "unfinished":
+        last_page = int(input(
+            "What page number did you leave off on? "
+        ))
 
-  choice = input("Would you like to add another book? (yes/no) ")
-
-else: 
-  print("\nCurrent Book List - ", )  
-  for i in range(len(book_list)):
-    print("Name:", book_list[i])
-    print("Total Pages:", pages_list[i])
-
-    if hours_list[i] == "Unfinished":
-      print("Pages Left:", pages_left_list[i])
-      print("Last Page Read:", last_page_list[i])
     else:
-      print("Total Hours:", hours_list[i])
+        print("Invalid reading status.")
+        return
 
-    print()
+    book = Book(name, pages, status, hours, last_page)
+    tracker.add_book(book)
+
+    print("Book successfully added!")
 
 
+def main():
+    """Run the Book Reading Tracker."""
+    tracker = ReadingTracker()
+
+    print("Book Reading Tracker")
+    print("[-------------------]")
+    print("Track the books you read using this program!")
+
+    choice = input("Would you like to add a book? (yes/no) ")
+
+    while choice.lower() == "yes":
+        add_book(tracker)
+
+        choice = input(
+            "Would you like to add another book? (yes/no) "
+        )
+
+    tracker.display_books()
 
 
+if __name__ == "__main__":
+    main()
