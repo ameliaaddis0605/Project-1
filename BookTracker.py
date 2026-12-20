@@ -89,6 +89,35 @@ def display_menu():
     print("1. Add a book")
     print("2. View all books")
     print("3. Exit")
+    
+def update_book(tracker):
+    """Allow the user to update a book's progress."""
+    if not tracker.books:
+        print("There are no books to update.")
+        return
+
+    tracker.display_books()
+
+    number = get_integer(
+        "Which book would you like to update? ",
+        1, len(tracker.books)
+    )
+
+    book = tracker.get_book(number - 1)
+
+    last_page = get_integer(
+        "Enter your current page number: ",
+        0, book.pages
+    )
+
+    hours = 0
+
+    if last_page == book.pages:
+        hours = get_hours()
+
+    book.update_progress(last_page, hours)
+
+    print("Reading progress successfully updated!")
 
 def main():
     """Run the Book Reading Tracker."""
