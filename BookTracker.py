@@ -6,7 +6,7 @@ Date Updated: December 19, 2026
 """
 
 
-
+from storage import save_books, load_books
 from book import Book
 from reading_tracker import ReadingTracker
 
@@ -126,6 +126,14 @@ def main():
     """Run the Book Reading Tracker."""
     tracker = ReadingTracker()
 
+    try:
+        tracker.books = load_books()
+    except (ValueError, KeyError, TypeError, OSError):
+        print("Program closed to protect existing saved data.")
+        return
+
+    print("Welcome to the Book Reading Tracker!")
+
     while True:
         display_menu()
         choice = input("Enter your choice: ")
@@ -136,6 +144,9 @@ def main():
         elif choice == "2":
             tracker.display_books()
 
+        elif choice == "3":
+            update_book(tracker)
+
         elif choice == "4":
             remove_book(tracker)
 
@@ -143,10 +154,14 @@ def main():
             display_statistics(tracker)
 
         elif choice == "6":
-            print("Thank you for using the Reading Tracker!")
-            break
+            if save_books(tracker.books):
+                print("Your books have been saved!")
+                print("Thank you for using the Reading Tracker!")
+                break
+
         else:
             print("Invalid choice. Please try again.")
+
             
   def remove_book(tracker):
     """Allow the user to remove a book."""
