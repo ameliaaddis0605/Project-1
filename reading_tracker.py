@@ -45,3 +45,8 @@ class ReadingTracker:
             raise IndexError("Invalid book selection.")
 
         return self.books[index]
+          
+      def remove_book(self, index):
+        """Remove a selected book."""
+        self.get_book(index)
+        return self.books.pop(index)
